@@ -19,6 +19,7 @@ import {
 import { resolveRegistry } from '../lib/registry';
 import { sameRef, sameSelection } from '../lib/selection';
 import type {
+  EmptyCanvasRenderProps,
   ExternalDragItem,
   ExternalDropEvent,
   ItemContextMenuEvent,
@@ -114,6 +115,11 @@ export type VantageBuilderProps = {
   sectionHeaderPlacement?: SectionHeaderPlacement;
   renderSectionFooter?: (ctx: SectionFooterRenderProps) => ReactNode;
   /**
+   * Replaces the whole empty canvas (message and "Add section" button) shown while the layout has
+   * no sections. `addSection` appends a section like the default button does.
+   */
+  renderEmptyCanvas?: (ctx: EmptyCanvasRenderProps) => ReactNode;
+  /**
    * Accessible name of a section's bottom resize edge, e.g. for translation.
    * Default: `defaultLabels.resizeSectionHeight`.
    */
@@ -175,6 +181,7 @@ export type SectionChromeRenderProps = SectionChromeContext;
 export type SectionHeaderRenderProps = SectionChromeRenderProps;
 export type { SectionHeaderPlacement };
 export type SectionFooterRenderProps = SectionChromeRenderProps;
+export type { EmptyCanvasRenderProps };
 
 export function VantageBuilder({
   value,
@@ -195,6 +202,7 @@ export function VantageBuilder({
   renderSectionHeader,
   sectionHeaderPlacement = 'section',
   renderSectionFooter,
+  renderEmptyCanvas,
   sectionResizeLabel,
   showSectionActions = true,
   sectionActionLabels,
@@ -354,6 +362,7 @@ export function VantageBuilder({
         renderSectionHeader,
         sectionHeaderPlacement,
         renderSectionFooter,
+        renderEmptyCanvas,
         sectionResizeLabel,
         showSectionActions,
         sectionActionLabels,

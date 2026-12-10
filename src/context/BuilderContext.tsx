@@ -62,6 +62,11 @@ export type SectionChromeContext = {
   isDropTarget: boolean;
 };
 
+export type EmptyCanvasRenderProps = {
+  /** Appends a section, as the default "Add section" button does. */
+  addSection: () => void;
+};
+
 /**
  * Where `renderSectionHeader` goes. `section`: first child of the section, full section width.
  * `canvas`: inside the breakpoint-width canvas frame, flush above the grid.
@@ -90,6 +95,7 @@ export type BuilderContextValue = {
   renderSectionHeader?: (ctx: SectionChromeContext) => ReactNode;
   sectionHeaderPlacement: SectionHeaderPlacement;
   renderSectionFooter?: (ctx: SectionChromeContext) => ReactNode;
+  renderEmptyCanvas?: (ctx: EmptyCanvasRenderProps) => ReactNode;
   sectionResizeLabel?: (section: Section) => string;
   showSectionActions: boolean;
   sectionActionLabels?: Partial<SectionActionLabels>;
