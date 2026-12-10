@@ -103,6 +103,7 @@ export function Canvas() {
     externalDrag,
     onExternalDrop,
     defaultLabels,
+    renderEmptyCanvas,
     announce,
     announcements,
   } = useBuilderContext();
@@ -487,6 +488,7 @@ export function Canvas() {
   );
 
   if (sections.length === 0) {
+    if (renderEmptyCanvas) return <>{renderEmptyCanvas({ addSection: () => addSection() })}</>;
     return (
       <div className={builder['canvas-empty']}>
         <p>{defaultLabels.noSections}</p>

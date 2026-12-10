@@ -8,6 +8,7 @@ export type {
   SectionChromeRenderProps,
   SectionHeaderRenderProps,
   SectionHeaderPlacement,
+  EmptyCanvasRenderProps,
   SectionActionLabels,
   DefaultLabels,
   BuilderHistory,
